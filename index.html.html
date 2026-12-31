@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mã đề 101 — Bồi dưỡng HSG Giải toán trên MTCT Toán 12</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e40af;
+    --primary-light: #e0e7ff;
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  /* Sticky Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff; border-bottom: 1px solid var(--border);
+    padding: 10px 18px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .badge-code {
+    background: var(--primary); color: #fff; font-weight: 700;
+    padding: 4px 10px; border-radius: 6px; font-size: 13px; letter-spacing: 0.3px;
+  }
+  .brand-title { font-weight: 700; color: var(--primary-dark); font-size: 15px; }
+  .mode-tabs {
+    display: flex; background: #eef2f7; padding: 3px; border-radius: 8px; gap: 2px;
+  }
+  .mode-btn {
+    border: none; background: transparent; padding: 6px 12px; border-radius: 6px;
+    font-size: 13px; font-weight: 600; color: #374151; cursor: pointer;
+  }
+  .mode-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .timer-box {
+    display: flex; align-items: center; gap: 6px;
+    background: #eff6ff; border: 1px solid #bfdbfe; color: var(--primary-dark);
+    padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 14px;
+  }
+  .btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: #f9fafb; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-sm { padding: 3px 8px; font-size: 12px; }
+
+  /* Layout */
+  .container {
+    max-width: 1280px; margin: 18px auto; padding: 0 16px;
+    display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start;
+  }
+  @media (max-width: 960px) {
+    .container { grid-template-columns: 1fr; }
+    .sidebar { position: static !important; }
+  }
+
+  /* Exam Header Card */
+  .exam-header {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px 22px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .eh-top {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center;
+    padding-bottom: 12px; border-bottom: 1px dashed var(--border);
+  }
+  @media (max-width: 600px) { .eh-top { grid-template-columns: 1fr; } }
+  .eh-school { font-weight: 700; font-size: 14px; line-height: 1.4; }
+  .eh-title { font-weight: 800; color: var(--primary-dark); font-size: 15px; }
+  .eh-sub { font-size: 13px; color: #374151; }
+  .eh-italic { font-style: italic; font-size: 12.5px; color: var(--muted); }
+  .eh-meta {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 13px; margin: 10px 0 12px; color: #374151;
+  }
+  .student-inputs { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .student-inputs { grid-template-columns: 1fr; } }
+  .student-inputs input {
+    width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+    font-size: 14px; outline: none;
+  }
+  .student-inputs input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(26,86,219,0.15); }
+
+  /* Section Banner */
+  .section-banner {
+    background: var(--primary-dark); color: #fff; border-radius: 8px;
+    padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
+    font-weight: 700; font-size: 14.5px; margin-bottom: 14px; flex-wrap: wrap; gap: 6px;
+  }
+  .section-banner span.right { font-weight: 500; font-size: 13px; opacity: 0.92; }
+
+  /* Result Summary */
+  .result-banner {
+    display: none; background: #fff; border: 2px solid var(--primary); border-radius: 10px;
+    padding: 16px 20px; margin-bottom: 16px;
+  }
+  .result-banner.show { display: block; }
+  .score-big { font-size: 28px; font-weight: 800; color: var(--primary-dark); }
+
+  /* Question Card */
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 20px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    scroll-margin-top: 80px;
+  }
+  .q-label { color: var(--primary-dark); font-weight: 700; }
+  .q-body-wrap { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .q-text { flex: 1; min-width: 260px; font-size: 15px; }
+  .q-figure {
+    border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px; background: #fafcff;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .ans-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+  .ans-item { display: flex; flex-direction: column; gap: 4px; }
+  .ans-item label { font-size: 13px; font-weight: 600; color: #374151; }
+  .ans-item input {
+    padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px;
+    font-size: 14px; outline: none;
+  }
+  .ans-item input:focus { border-color: var(--primary); }
+  .ans-item input.correct { border-color: var(--success); background: var(--success-bg); }
+  .ans-item input.wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .fb-msg { font-size: 12.5px; font-weight: 600; min-height: 16px; }
+  .fb-ok { color: var(--success); }
+  .fb-no { color: var(--danger); }
+
+  /* Q10 Table */
+  .q10-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 12px;
+  }
+  @media (max-width: 600px) { .q10-grid { grid-template-columns: 1fr; } }
+  .q10-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .q10-row label { width: 44px; font-weight: 700; font-size: 13.5px; color: var(--primary-dark); }
+  .q10-row input {
+    flex: 1; padding: 5px 8px; border: 1px solid var(--border); border-radius: 5px; font-size: 13.5px;
+  }
+  .q10-row input.correct { border-color: var(--success); background: var(--success-bg); }
+  .q10-row input.wrong { border-color: var(--danger); background: var(--danger-bg); }
+
+  /* Frequency Table Q8 */
+  table.data-tbl {
+    border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px;
+  }
+  table.data-tbl th, table.data-tbl td {
+    border: 1px solid #cbd5e1; padding: 6px 10px; text-align: center;
+  }
+  table.data-tbl th { background: #eff6ff; color: var(--primary-dark); }
+
+  /* Solution Box */
+  .q-footer { display: flex; justify-content: flex-end; margin-top: 10px; gap: 8px; }
+  .solution-box {
+    display: none; margin-top: 12px; padding: 12px 14px;
+    background: #f0f9ff; border-left: 4px solid var(--primary); border-radius: 6px;
+    font-size: 14px; color: #1e3a5f;
+  }
+  .solution-box.show { display: block; }
+  .sol-ans { font-weight: 700; color: var(--success); margin-top: 6px; }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky; top: 72px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .sb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sb-title { font-weight: 700; color: var(--primary-dark); font-size: 14.5px; }
+  .sb-prog { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .sb-group-title { font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 10px 0 6px; text-transform: uppercase; }
+  .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .nav-btn {
+    border: 1px solid var(--border); background: #fff; border-radius: 6px;
+    padding: 6px 0; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center;
+  }
+  .nav-btn.done { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+  .nav-btn.ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .nav-btn.no { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+  .sb-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+  @media print {
+    .topbar, .sidebar, .q-footer, .result-banner { display: none !important; }
+    .container { display: block; max-width: 100%; }
+    .q-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="badge-code">MÃ ĐỀ 101</span>
+    <span class="badge-code" id="attemptBadge" style="background:#0f766e;">Lượt: 1/3</span>
+    <span class="brand-title">Toán 12 — Bồi dưỡng HSG Giải toán trên MTCT</span>
+  </div>
+  <div class="mode-tabs">
+    <button class="mode-btn active" onclick="setMode('exam', this)">Làm bài thi</button>
+    <button class="mode-btn" onclick="setMode('practice', this)">Luyện tập</button>
+    <button class="mode-btn" id="solModeBtn" onclick="setMode('solution', this)" title="Chỉ mở sau khi nộp bài">🔒 Đáp án &amp; Lời giải</button>
+  </div>
+  <div class="actions">
+    <div class="timer-box">
+      <span>⏱</span>
+      <span id="timer">60:00</span>
+      <button class="btn btn-sm" id="pauseBtn" onclick="togglePause()">Tạm dừng</button>
+    </div>
+    <button class="btn btn-primary" onclick="submitExam()">Nộp bài</button>
+    <button class="btn" id="resetBtn" onclick="resetExam()">Làm lại (còn 2 lượt)</button>
+    <button class="btn" onclick="window.print()">In đề</button>
+  </div>
+</header>
+
+<div class="container">
+  <main>
+    <div class="exam-header">
+      <div class="eh-top">
+        <div>
+          <div class="eh-school">TRƯỜNG THPT NGUYỄN KHUYẾN<br>TỔ TOÁN</div>
+          <div class="eh-school" style="margin-top:4px;text-decoration:underline;">ĐỀ CHÍNH THỨC</div>
+        </div>
+        <div>
+          <div class="eh-title">BỒI DƯỠNG HỌC SINH GIỎI LỚP 12</div>
+          <div class="eh-sub">Môn: Giải toán trên máy tính cầm tay (TP.HCM · 01/2027)</div>
+          <div class="eh-italic">Thời gian làm bài: 60 phút, không kể thời gian phát đề.</div>
+        </div>
+      </div>
+      <div class="eh-meta">
+        <span><strong>Cấu trúc:</strong> 10 câu tự luận điền đáp số (2,0 điểm/câu)</span>
+        <span><strong>Thang điểm:</strong> 20,0 điểm (Câu 10: 0,1 điểm/số hạng đúng)</span>
+      </div>
+      <div class="student-inputs">
+        <input type="text" id="studentName" placeholder="Họ và tên thí sinh..." oninput="saveState()">
+        <input type="text" id="studentClass" placeholder="Số báo danh / Lớp..." oninput="saveState()">
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:8px;">
+        <em>Lưu ý:</em> Ghi số nguyên hoặc phân số tối giản khi đề yêu cầu kết quả chính xác. Các kết quả gần đúng làm tròn đến 2 chữ số thập phân, trừ khi câu hỏi có chỉ dẫn khác. Chấp nhận dấu phẩy (<code>,</code>) hoặc dấu chấm (<code>.</code>) cho số thập phân.
+      </div>
+    </div>
+
+    <div class="result-banner" id="resultBanner">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:14px;color:var(--muted);font-weight:600;">KẾT QUẢ CHẤM ĐIỂM TỰ ĐỘNG</div>
+          <div class="score-big" id="scoreText">0,0 / 20 điểm</div>
+          <div id="scoreDetail" style="font-size:13.5px;color:#374151;margin-top:2px;"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="copyZalo()">📋 Sao chép kết quả gửi Zalo</button>
+          <span id="copyMsg" style="font-size:13px;color:var(--success);font-weight:600;align-self:center;"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-banner">
+      <span>PHẦN ĐỀ THI — MÃ ĐỀ 101 (CÂU 1 – CÂU 10)</span>
+      <span class="right">2,0 điểm/câu · Tổng 20,0 điểm</span>
+    </div>
+
+    <div id="questionsContainer"></div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span class="sb-title">Phiếu trả lời</span>
+      <span class="sb-prog" id="progressText">0/10 câu</span>
+    </div>
+    <div class="sb-group-title">Danh sách câu hỏi</div>
+    <div class="nav-grid" id="navGrid"></div>
+    <div class="sb-actions">
+      <button class="btn btn-primary" onclick="submitExam()">Nộp bài &amp; Chấm điểm</button>
+      <button class="btn" id="toggleAllSolBtn" onclick="toggleAllSolutions()">🔒 Hiện tất cả lời giải</button>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--muted);border-top:1px solid #e5e7eb;padding-top:10px;">
+      <strong>Quy ước chấm:</strong><br>
+      • Câu 1, 3, 4, 6, 7, 8: 2,0 điểm/câu.<br>
+      • Câu 2, 5, 9: 1,0 điểm/ý (a, b).<br>
+      • Câu 10: 0,1 điểm × 20 số hạng.
+    </div>
+  </aside>
+</div>
+
+<script>
+const STORAGE_KEY = 'casio12_tphcm_2027_ma101_v3';
+const ATTEMPTS_KEY = 'casio12_tphcm_2027_ma101_attempts_v1';
+const MAX_ATTEMPTS = 3;
+const EXAM_SECONDS = 60 * 60;
+
+const Q10_ANSWERS = {
+  18: "204769", 19: "359636", 20: "631439", 21: "1108452", 22: "1945585",
+  23: "3414686", 24: "5992815", 25: "10517154", 26: "18456855", 27: "32390100",
+  28: "56841283", 29: "99750162", 30: "175050041", 31: "307192164", 32: "539085473",
+  33: "946029912", 34: "1660167671", 35: "2913392128", 36: "5112647793", 37: "8972072498"
+};
+
+const QUESTIONS = [
+  {
+    id: 1,
+    points: 2,
+    html: `Cho $f(t)=t^{2}-\\dfrac{1}{t^{2}}+\\ln t$ với $t>0$. Mỗi nghiệm $x\\in[0;2\\pi)$ của phương trình $f\\left(\\dfrac{3+\\sin 2x}{3+\\cos 3x}\\right)=0$ xác định một điểm $(\\cos x;\\sin x)$. Tính diện tích đa giác lồi có các đỉnh là những điểm đó.`,
+    inputs: [{ key: '1', label: 'Đáp số (làm tròn 2 chữ số thập phân)', ans: ['2.49'], type: 'num', pts: 2 }],
+    sol: `Vì $f'(t)=2t+\\dfrac{2}{t^3}+\\dfrac{1}{t}>0$ và $f(1)=0$, tỉ số dương phải bằng $1$, suy ra $\\sin 2x=\\cos 3x$.<br>
+    Hai họ nghiệm: $x=\\dfrac{\\pi}{10}+\\dfrac{2k\\pi}{5}$ (5 đỉnh cách đều) và $x=-\\dfrac{\\pi}{2}+2k\\pi$ (điểm $\\dfrac{3\\pi}{2}$ chia đôi cung giữa $\\dfrac{13\\pi}{10}$ và $\\dfrac{17\\pi}{10}$).<br>
+    Tổng cộng có 6 đỉnh với 4 góc ở tâm bằng $\\dfrac{2\\pi}{5}$ và 2 góc bằng $\\dfrac{\\pi}{5}$.<br>
+    Diện tích: $S=\\dfrac{4\\sin(2\\pi/5)+2\\sin(\\pi/5)}{2}\\approx 2,489898...$`,
+    solAns: '2,49'
+  },
+  {
+    id: 2,
+    points: 2,
+    html: `Cho $P=2+2\\cdot 7+2\\cdot 7^{2}+\\cdots+2\\cdot 7^{2027}$.<br>
+    a) Số $P$ có bao nhiêu chữ số trong hệ thập phân?<br>
+    b) Tính tổng bốn chữ số đầu tiên của $P$ theo thứ tự từ trái sang phải.`,
+    inputs: [
+      { key: '2a', label: 'a) Số chữ số của P', ans: ['1714'], type: 'exact', pts: 1 },
+      { key: '2b', label: 'b) Tổng 4 chữ số đầu tiên', ans: ['14'], type: 'exact', pts: 1 }
+    ],
+    sol: `Tổng cấp số nhân: $P=\\dfrac{7^{2028}-1}{3}$. Đặt $L=2028\\log 7 - \\log 3 \\approx 1713,381703894...$<br>
+    a) Số chữ số của $P$ là $\\lfloor L \\rfloor + 1 = 1713 + 1 = 1714$.<br>
+    b) $10^{L-1713+3} \\approx 2408,262894... \\Rightarrow$ Bốn chữ số đầu là $2, 4, 0, 8$, tổng là $2+4+0+8=14$.`,
+    solAns: 'a) 1714 ; b) 14'
+  },
+  {
+    id: 3,
+    points: 2,
+    html: `Trong mặt phẳng $Oxy$, điểm $M$ di động trên đồ thị $y=\\dfrac{x^{2}-3x+5}{x-2}$; điểm $N$ di động trên đồ thị $y=1+\\sqrt{9-(x-2)^{2}}$. Tính giá trị nhỏ nhất của $MN$ đến 4 chữ số thập phân.`,
+    inputs: [{ key: '3', label: 'Đáp số (4 chữ số thập phân)', ans: ['0.8060', '0.806'], type: 'num', pts: 2 }],
+    sol: `Đặt $t=x_M-2\\neq 0$. Tâm nửa đường tròn là $I(2;1)$, bán kính $R=3$. Ta có $y_M-1=t+\\dfrac{3}{t}$.<br>
+    $IM^2 = 2t^2 + 6 + \\dfrac{9}{t^2} \\ge 6 + 6\\sqrt{2}$ (dấu bằng khi $t^2=\\dfrac{3}{\\sqrt{2}}$, chọn $t>0$ để tia $IM$ cắt nửa đường tròn phía trên).<br>
+    Suy ra $\\min MN = \\sqrt{6+6\\sqrt{2}} - 3 \\approx 0,805953...$`,
+    solAns: '0,8060'
+  },
+  {
+    id: 4,
+    points: 2,
+    html: `Hình chóp $S.ABC$ có $AB=13$, $BC=14$, $CA=15$. Hình chiếu vuông góc của $S$ lên mặt đáy nằm trong tam giác $ABC$. Các mặt phẳng $(SAB)$, $(SBC)$, $(SCA)$ lần lượt tạo với đáy các góc $42^{\\circ}$, $55^{\\circ}$, $68^{\\circ}$. Tính thể tích khối chóp.`,
+    inputs: [{ key: '4', label: 'Đáp số (làm tròn 2 chữ số thập phân)', ans: ['155.24'], type: 'num', pts: 2 }],
+    sol: `Nửa chu vi $p=21$, diện tích đáy $K=\\sqrt{21\\cdot 8\\cdot 7\\cdot 6}=84$. Gọi $H$ là chân đường cao, $SH=h$.<br>
+    Khoảng cách từ $H$ đến ba cạnh lần lượt là $h\\cot 42^\\circ$, $h\\cot 55^\\circ$, $h\\cot 68^\\circ$.<br>
+    $2K = h(13\\cot 42^\\circ + 14\\cot 55^\\circ + 15\\cot 68^\\circ) \\Rightarrow h \\approx 5,544324$.<br>
+    Thể tích: $V = \\dfrac{1}{3} K h \\approx 155,241061$.`,
+    solAns: '155,24'
+  },
+  {
+    id: 5,
+    points: 2,
+    html: `Hai đồ thị $y=\\dfrac{x^{2}-4x+1}{x^{2}+4}$ và $y=\\dfrac{x-2}{x+1}$ cắt nhau tại hai điểm $A, B$.<br>
+    a) Tính độ dài đoạn thẳng $AB$.<br>
+    b) Hai tiếp tuyến của đồ thị thứ hai tại $A$ và $B$ cắt nhau tại $C$. Tính diện tích tam giác $ABC$.`,
+    inputs: [
+      { key: '5a', label: 'a) Độ dài AB', ans: ['9.40', '9.4'], type: 'num', pts: 1 },
+      { key: '5b', label: 'b) Diện tích tam giác ABC', ans: ['15.67'], type: 'num', pts: 1 }
+    ],
+    sol: `Phương trình hoành độ giao điểm rút gọn thành $x^2+7x-9=0$ (khác $-1$).<br>
+    Dời gốc $u=x+1, v=y-1$, đồ thị thứ hai thành $v=-\\dfrac{3}{u}$. Với $p,q$ là hai hoành độ mới: $p+q=-5, pq=-15, |p-q|=\\sqrt{85}$.<br>
+    a) $AB = \\sqrt{85}\\sqrt{1+(3/15)^2} \\approx 9,402127$.<br>
+    b) Giao điểm hai tiếp tuyến $C'(6; 1,2)$, suy ra $S_{ABC} = \\dfrac{3(\\sqrt{85})^3}{2\\cdot 15\\cdot 5} \\approx 15,673226$.`,
+    solAns: 'a) 9,40 ; b) 15,67'
+  },
+  {
+    id: 6,
+    points: 2,
+    html: `Viết $\\displaystyle\\sum_{k=1}^{2026}\\dfrac{4k^{3}+6k^{2}+4k+1}{(k^{2}+k)^{4}}=\\dfrac{m}{n}$ với $m, n$ nguyên dương và nguyên tố cùng nhau. Tính chính xác $m+n$.`,
+    inputs: [{ key: '6', label: 'Đáp số (số nguyên chính xác)', ans: ['33763307990881'], type: 'exact', pts: 2 }],
+    sol: `Tử số là $(k+1)^4 - k^4$. Chia cho mẫu được $\\dfrac{1}{k^4}-\\dfrac{1}{(k+1)^4}$.<br>
+    Tổng triệt tiêu thành $1 - \\dfrac{1}{2027^4} = \\dfrac{2027^4 - 1}{2027^4}$ (phân số tối giản).<br>
+    Vậy $m+n = 2\\cdot 2027^4 - 1$. Tách khối từ $2027^2 = 4108729 = 4108\\cdot 1000 + 729$, ta được $33763307990881$.`,
+    solAns: '33763307990881'
+  },
+  {
+    id: 7,
+    points: 2,
+    html: `Đa thức $P(x)$ bậc $5$ có hệ số của $x^5$ bằng $2$ và $P(k)=\\dfrac{k^{2}}{k+2}$ với $k=1,2,3,4,5$. Viết $P(6)=A+\\dfrac{m}{n}$ trong đó $A$ nguyên và $\\dfrac{m}{n}$ là phân số tối giản thuộc $(0;1)$. Tính $m+n$.`,
+    inputs: [{ key: '7', label: 'Đáp số (m + n)', ans: ['32'], type: 'exact', pts: 2 }],
+    sol: `Sai phân bậc 5 bước 1: $\\Delta^5 P(1) = 2\\cdot 5! = 240$.<br>
+    Suy ra $P(6) = 240 + 5P(5) - 10P(4) + 10P(3) - 5P(2) + P(1) = 240 + 5\\cdot\\dfrac{25}{7} - 10\\cdot\\dfrac{16}{6} + 10\\cdot\\dfrac{9}{5} - 5 + \\dfrac{1}{3} = \\dfrac{5135}{21}$.<br>
+    Ta có $\\dfrac{5135}{21} = 244 + \\dfrac{11}{21} \\Rightarrow m+n = 11+21 = 32$.`,
+    solAns: '32'
+  },
+  {
+    id: 8,
+    points: 2,
+    html: `Một mẫu số liệu ghép nhóm có $240$ quan sát và bảng tần số dưới đây:
+    <table class="data-tbl">
+      <tr><th>Nhóm</th><td>$[0;10)$</td><td>$[10;20)$</td><td>$[20;30)$</td><td>$[30;40)$</td><td>$[40;50)$</td></tr>
+      <tr><th>Tần số</th><td>$x$</td><td>$72$</td><td>$y$</td><td>$44$</td><td>$28$</td></tr>
+    </table>
+    Biết $Q_{3}-Q_{1}=\\dfrac{195}{11}$. Tính chính xác số trung bình của mẫu ghép nhóm (nhập dạng phân số <code>a/b</code>).`,
+    inputs: [{ key: '8', label: 'Đáp số (phân số tối giản)', ans: ['145/6'], type: 'frac', pts: 2 }],
+    sol: `Ta có $x+y=96$, tổng tần số ba nhóm đầu là $168$. Vị trí $180$ ở nhóm $[30;40)$ nên $Q_3 = 30 + 10\\cdot\\dfrac{180-168}{44} = \\dfrac{360}{11}$.<br>
+    Do đó $Q_1 = \\dfrac{360}{11}-\\dfrac{195}{11} = 15 \\in [10;20)$. Từ $15 = 10 + 10\\cdot\\dfrac{60-x}{72} \\Rightarrow x=24, y=72$.<br>
+    Số trung bình: $\\bar{x} = \\dfrac{5\\cdot 24 + 15\\cdot 72 + 25\\cdot 72 + 35\\cdot 44 + 45\\cdot 28}{240} = \\dfrac{5800}{240} = \\dfrac{145}{6}$.`,
+    solAns: '145/6'
+  },
+  {
+    id: 9,
+    points: 2,
+    html: `Một chậu hình nón cụt đặt thẳng đứng, đáy nhỏ ở dưới. Chiều cao trong lòng chậu là $4\\text{ dm}$, bán kính đáy và miệng lần lượt là $1,2\\text{ dm}$ và $2,4\\text{ dm}$.<br>
+    a) Nước chiếm $\\dfrac{5}{8}$ dung tích chậu. Tính chiều cao cột nước theo $\\text{dm}$.<br>
+    b) Nhúng chìm hoàn toàn một quả cầu đặc, mực nước dâng thêm $3\\text{ cm}$, nước không tràn. Tính bán kính quả cầu theo $\\text{dm}$.`,
+    figure: `<svg width="160" height="130" viewBox="0 0 160 130">
+      <defs>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.85"/>
+        </linearGradient>
+      </defs>
+      <polygon points="36,42 124,42 108,108 52,108" fill="url(#water)"/>
+      <line x1="20" y1="20" x2="52" y2="108" stroke="#1e3a8a" stroke-width="2"/>
+      <line x1="140" y1="20" x2="108" y2="108" stroke="#1e3a8a" stroke-width="2"/>
+      <ellipse cx="80" cy="20" rx="60" ry="9" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+      <ellipse cx="80" cy="42" rx="44" ry="6" fill="rgba(147,197,253,0.5)" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <ellipse cx="80" cy="108" rx="28" ry="5" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+      <circle cx="80" cy="84" r="16" fill="#f8fafc" stroke="#1e40af" stroke-width="1.5"/>
+      <line x1="80" y1="84" x2="96" y2="84" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="84" y="81" font-size="11" fill="#dc2626" font-weight="bold">R</text>
+      <text x="143" y="68" font-size="10" fill="#374151">h=4</text>
+    </svg>`,
+    inputs: [
+      { key: '9a', label: 'a) Chiều cao cột nước (dm)', ans: ['3.01'], type: 'num', pts: 1 },
+      { key: '9b', label: 'b) Bán kính quả cầu (dm)', ans: ['1.01'], type: 'num', pts: 1 }
+    ],
+    sol: `Tại độ cao $h$ (dm), bán kính mặt nước là $a=1,2+0,3h$. Thể tích nước dưới mức $h$ bằng $\\dfrac{\\pi(a^3-1,2^3)}{0,9}$.<br>
+    a) $A = \\sqrt[3]{1,2^3 + \\dfrac{5}{8}(2,4^3-1,2^3)} \\approx 2,102039 \\Rightarrow h = \\dfrac{A-1,2}{0,3} \\approx 3,006796\\text{ dm}$.<br>
+    b) Mực nước dâng $0,3\\text{ dm} \\Rightarrow a$ tăng $0,09\\text{ dm}$. Bán kính cầu: $R = \\sqrt[3]{\\dfrac{(A+0,09)^3-A^3}{1,2}} \\approx 1,012299\\text{ dm}$.`,
+    solAns: 'a) 3,01 dm ; b) 1,01 dm'
+  }
+];
+
+let state = {
+  mode: 'exam',
+  answers: {},
+  submitted: false,
+  timeLeft: EXAM_SECONDS,
+  paused: false,
+  startedAt: Date.now(),
+  submittedAt: null,
+  tabSwitches: 0,
+  pauseCount: 0,
+  solViews: {}
+};
+
+function getAttemptsUsed() {
+  const v = parseInt(localStorage.getItem(ATTEMPTS_KEY) || '0', 10);
+  return isNaN(v) ? 0 : v;
+}
+function setAttemptsUsed(n) {
+  localStorage.setItem(ATTEMPTS_KEY, String(Math.max(0, Math.min(MAX_ATTEMPTS, n))));
+}
+function updateAttemptUI() {
+  const used = getAttemptsUsed();
+  const currentAttempt = state.submitted ? used : Math.min(used + 1, MAX_ATTEMPTS);
+  const remaining = Math.max(0, MAX_ATTEMPTS - used);
+  const badge = document.getElementById('attemptBadge');
+  if (badge) badge.textContent = `Lượt: ${currentAttempt}/${MAX_ATTEMPTS}`;
+  const resetBtn = document.getElementById('resetBtn');
+  if (resetBtn) {
+    if (remaining === 0) {
+      resetBtn.textContent = 'Đã hết lượt (3/3)';
+      resetBtn.disabled = true;
+      resetBtn.style.opacity = '0.55';
+      resetBtn.style.cursor = 'not-allowed';
+    } else {
+      resetBtn.textContent = state.submitted
+        ? `Làm lại (còn ${remaining} lượt)`
+        : `Làm lại (tối đa ${MAX_ATTEMPTS} lượt)`;
+      resetBtn.disabled = false;
+      resetBtn.style.opacity = '1';
+      resetBtn.style.cursor = 'pointer';
+    }
+  }
+  const solModeBtn = document.getElementById('solModeBtn');
+  const toggleAllSolBtn = document.getElementById('toggleAllSolBtn');
+  if (state.submitted) {
+    if (solModeBtn) solModeBtn.textContent = 'Đáp án & Lời giải';
+    if (toggleAllSolBtn) toggleAllSolBtn.textContent = 'Hiện tất cả lời giải';
+  } else {
+    if (solModeBtn) solModeBtn.textContent = '🔒 Đáp án & Lời giải';
+    if (toggleAllSolBtn) toggleAllSolBtn.textContent = '🔒 Hiện tất cả lời giải';
+  }
+  document.querySelectorAll('.sol-toggle-btn').forEach(b => {
+    b.textContent = state.submitted ? 'Xem lời giải' : '🔒 Nộp bài để xem lời giải';
+  });
+}
+let timerInterval = null;
+
+function norm(v) {
+  return String(v || '').trim().replace(/\s+/g, '').replace(',', '.');
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && typeof s === 'object') {
+        state = { ...state, ...s };
+        if (s.studentName) document.getElementById('studentName').value = s.studentName;
+        if (s.studentClass) document.getElementById('studentClass').value = s.studentClass;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  const payload = {
+    ...state,
+    studentName: document.getElementById('studentName').value,
+    studentClass: document.getElementById('studentClass').value
+  };
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
+}
+
+function renderQuestions() {
+  const box = document.getElementById('questionsContainer');
+  let html = '';
+  QUESTIONS.forEach(q => {
+    const inputsHtml = q.inputs.map(inp => `
+      <div class="ans-item">
+        <label for="inp_${inp.key}">${inp.label}</label>
+        <input type="text" id="inp_${inp.key}" value="${state.answers[inp.key] || ''}" placeholder="Nhập đáp số..." oninput="onAnsInput('${inp.key}', this.value)">
+        <div class="fb-msg" id="fb_${inp.key}"></div>
+      </div>
+    `).join('');
+    html += `
+      <section class="q-card" id="q_${q.id}">
+        <div class="q-body-wrap">
+          <div class="q-text">
+            <span class="q-label">Câu ${q.id}.</span> ${q.html}
+            <div class="ans-grid">${inputsHtml}</div>
+          </div>
+          ${q.figure ? `<div class="q-figure">${q.figure}</div>` : ''}
+        </div>
+        <div class="q-footer">
+          <button class="btn btn-sm sol-toggle-btn" onclick="toggleSol(${q.id})">🔒 Nộp bài để xem lời giải</button>
+        </div>
+        <div class="solution-box" id="sol_${q.id}">
+          ${q.sol}
+          <div class="sol-ans">Đáp số: ${q.solAns}</div>
+        </div>
+      </section>
+    `;
+  });
+
+  // Câu 10
+  let q10Rows = '';
+  for (let i = 18; i <= 27; i++) {
+    const j = i + 10;
+    q10Rows += `
+      <div class="q10-row">
+        <label>$u_{${i}}$</label>
+        <input type="text" id="inp_u${i}" value="${state.answers['u'+i] || ''}" oninput="onAnsInput('u${i}', this.value)">
+      </div>
+      <div class="q10-row">
+        <label>$u_{${j}}$</label>
+        <input type="text" id="inp_u${j}" value="${state.answers['u'+j] || ''}" oninput="onAnsInput('u${j}', this.value)">
+      </div>
+    `;
+  }
+  const q10AnsList = Object.entries(Q10_ANSWERS).map(([k,v]) => `<span>$u_{${k}}=${v}$</span>`).join(' · ');
+  html += `
+    <section class="q-card" id="q_10">
+      <div class="q-text">
+        <span class="q-label">Câu 10.</span> Cho $u_1=2$, $u_2=1$, $u_3=4$ và $u_n=2u_{n-1}-u_{n-2}+u_{n-3}+n^2$ với $n\\ge 4$. Ghi chính xác $20$ số hạng từ $u_{18}$ đến $u_{37}$ (mỗi số hạng đúng $0,1$ điểm).
+        <div class="q10-grid">${q10Rows}</div>
+      </div>
+      <div class="q-footer">
+        <button class="btn btn-sm sol-toggle-btn" onclick="toggleSol(10)">🔒 Nộp bài để xem lời giải</button>
+      </div>
+      <div class="solution-box" id="sol_10">
+        Dùng lệnh lặp CALC trên fx-580VN X hoặc Spreadsheet (Fill Formula) trên fx-880BTG. Kiểm tra: $u_4=25, u_5=72, u_6=159$.<br>
+        <div style="margin-top:6px;line-height:1.8;">${q10AnsList}</div>
+      </div>
+    </section>
+  `;
+  box.innerHTML = html;
+
+  // Sidebar nav
+  const nav = document.getElementById('navGrid');
+  nav.innerHTML = Array.from({length: 10}, (_, i) =>
+    `<button class="nav-btn" id="nav_${i+1}" onclick="document.getElementById('q_${i+1}').scrollIntoView({behavior:'smooth'})">${i+1}</button>`
+  ).join('');
+
+  updateProgress();
+  if (state.submitted) renderGrading();
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+}
+
+function onAnsInput(key, val) {
+  state.answers[key] = val;
+  saveState();
+  updateProgress();
+}
+
+function updateProgress() {
+  let doneCount = 0;
+  for (let i = 1; i <= 9; i++) {
+    const q = QUESTIONS[i-1];
+    const hasAny = q.inputs.some(inp => (state.answers[inp.key] || '').trim() !== '');
+    if (hasAny) doneCount++;
+    const btn = document.getElementById('nav_' + i);
+    if (btn && !state.submitted) btn.classList.toggle('done', hasAny);
+  }
+  const hasQ10 = Object.keys(Q10_ANSWERS).some(k => (state.answers['u'+k] || '').trim() !== '');
+  if (hasQ10) doneCount++;
+  const btn10 = document.getElementById('nav_10');
+  if (btn10 && !state.submitted) btn10.classList.toggle('done', hasQ10);
+  document.getElementById('progressText').textContent = `${doneCount}/10 câu`;
+}
+
+function toggleSol(id) {
+  if (!state.submitted) {
+    alert('Bạn phải nộp bài trước mới được xem đáp án và lời giải!');
+    return;
+  }
+  const el = document.getElementById('sol_' + id);
+  if (el) el.classList.toggle('show');
+}
+
+function toggleAllSolutions() {
+  if (!state.submitted) {
+    alert('Bạn phải nộp bài trước mới được xem đáp án và lời giải!');
+    return;
+  }
+  const btn = document.getElementById('toggleAllSolBtn');
+  const show = btn.textContent.includes('Hiện');
+  for (let i = 1; i <= 10; i++) {
+    const el = document.getElementById('sol_' + i);
+    if (el) el.classList.toggle('show', show);
+  }
+  btn.textContent = show ? 'Ẩn tất cả lời giải' : 'Hiện tất cả lời giải';
+}
+
+function setMode(mode, btn) {
+  if (mode === 'solution' && !state.submitted) {
+    alert('Trong quá trình làm bài không xem được đáp án. Hãy nộp bài trước!');
+    return;
+  }
+  state.mode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (mode === 'solution') {
+    for (let i = 1; i <= 10; i++) {
+      document.getElementById('sol_' + i)?.classList.add('show');
+    }
+    document.getElementById('toggleAllSolBtn').textContent = 'Ẩn tất cả lời giải';
+  }
+  saveState();
+}
+
+function computeScore() {
+  let total = 0;
+  const details = [];
+  QUESTIONS.forEach(q => {
+    let qPts = 0;
+    q.inputs.forEach(inp => {
+      const user = norm(state.answers[inp.key]);
+      const ok = inp.ans.some(a => norm(a) === user);
+      if (ok) qPts += inp.pts;
+    });
+    total += qPts;
+    details.push({ id: q.id, pts: qPts, max: q.points });
+  });
+  let q10Ok = 0;
+  Object.entries(Q10_ANSWERS).forEach(([k, v]) => {
+    if (norm(state.answers['u'+k]) === v) q10Ok++;
+  });
+  const q10Pts = +(q10Ok * 0.1).toFixed(1);
+  total = +(total + q10Pts).toFixed(1);
+  return { total, details, q10Ok, q10Pts };
+}
+
+function renderGrading() {
+  const { total, details, q10Ok, q10Pts } = computeScore();
+  QUESTIONS.forEach(q => {
+    let qFull = true;
+    q.inputs.forEach(inp => {
+      const el = document.getElementById('inp_' + inp.key);
+      const fb = document.getElementById('fb_' + inp.key);
+      const user = norm(state.answers[inp.key]);
+      const ok = inp.ans.some(a => norm(a) === user);
+      if (!ok) qFull = false;
+      el.classList.remove('correct', 'wrong');
+      el.classList.add(ok ? 'correct' : 'wrong');
+      fb.className = 'fb-msg ' + (ok ? 'fb-ok' : 'fb-no');
+      fb.textContent = ok ? `✓ Đúng (+${inp.pts}đ)` : `✗ Sai (Đáp số: ${inp.ans[0]})`;
+    });
+    const nav = document.getElementById('nav_' + q.id);
+    if (nav) {
+      nav.classList.remove('done', 'ok', 'no');
+      nav.classList.add(qFull ? 'ok' : 'no');
+    }
+  });
+  Object.entries(Q10_ANSWERS).forEach(([k, v]) => {
+    const el = document.getElementById('inp_u' + k);
+    const ok = norm(state.answers['u'+k]) === v;
+    el.classList.remove('correct', 'wrong');
+    el.classList.add(ok ? 'correct' : 'wrong');
+  });
+  const nav10 = document.getElementById('nav_10');
+  if (nav10) {
+    nav10.classList.remove('done', 'ok', 'no');
+    nav10.classList.add(q10Ok === 20 ? 'ok' : 'no');
+  }
+
+  document.getElementById('scoreText').textContent = `${String(total).replace('.', ',')} / 20 điểm`;
+  const usedSec = EXAM_SECONDS - (state.timeLeft || 0);
+  const solTotal = Object.values(state.solViews || {}).reduce((s, c) => s + c, 0);
+  document.getElementById('scoreDetail').innerHTML =
+    `Câu 1–9: <b>${String(+(total - q10Pts).toFixed(1)).replace('.', ',')}đ</b> | Câu 10: <b>${q10Ok}/20</b> số hạng đúng (<b>${String(q10Pts).replace('.', ',')}đ</b>)<br>` +
+    `<span style="color:#4b5563;font-size:12.5px;">⏱ Thời gian: <b>${formatDuration(usedSec)}</b> · 🔀 Chuyển tab: <b>${state.tabSwitches || 0} lần</b> · ⏸ Tạm dừng: <b>${state.pauseCount || 0} lần</b> · 👀 Xem lời giải trước khi nộp: <b>${solTotal} lần</b></span>`;
+  document.getElementById('resultBanner').classList.add('show');
+}
+
+function submitExam() {
+  if (!state.submitted) {
+    const used = getAttemptsUsed();
+    if (used >= MAX_ATTEMPTS) {
+      alert('Bạn đã hết 3 lượt làm bài!');
+      return;
+    }
+    setAttemptsUsed(used + 1);
+  }
+  if (!state.submittedAt) state.submittedAt = Date.now();
+  state.submitted = true;
+  state.paused = true;
+  document.getElementById('pauseBtn').textContent = 'Tiếp tục';
+  saveState();
+  renderGrading();
+  updateAttemptUI();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function formatDuration(sec) {
+  const s = Math.max(0, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m} phút ${String(r).padStart(2, '0')} giây`;
+}
+
+function copyZalo() {
+  const { total, q10Ok, q10Pts } = computeScore();
+  const name = document.getElementById('studentName').value.trim() || 'Chưa ghi tên';
+  const cls = document.getElementById('studentClass').value.trim() || 'Chưa ghi lớp';
+  const usedSec = EXAM_SECONDS - (state.timeLeft || 0);
+  const tabCount = state.tabSwitches || 0;
+  const pauseCount = state.pauseCount || 0;
+  const solEntries = Object.entries(state.solViews || {}).filter(([_, c]) => c > 0);
+  const solTotal = solEntries.reduce((sum, [_, c]) => sum + c, 0);
+  const solText = solEntries.length
+    ? `${solTotal} lần (Câu ${solEntries.map(([k]) => k).join(', ')})`
+    : '0 lần';
+
+  // Chi tiết đáp án Câu 1-9
+  const ansParts = [];
+  QUESTIONS.forEach(q => {
+    q.inputs.forEach(inp => {
+      const raw = (state.answers[inp.key] || '').trim() || 'trống';
+      const ok = inp.ans.some(a => norm(a) === norm(state.answers[inp.key]));
+      ansParts.push(`${inp.key}:${raw}(${ok ? '✓' : '✗'})`);
+    });
+  });
+
+  // Câu 10: liệt kê các số hạng sai hoặc bỏ trống để ngắn gọn
+  const q10Wrong = [];
+  Object.entries(Q10_ANSWERS).forEach(([k, v]) => {
+    const u = (state.answers['u' + k] || '').trim();
+    if (norm(u) !== v) q10Wrong.push(`u${k}:${u || 'trống'}`);
+  });
+  const q10Summary = q10Wrong.length === 0
+    ? 'Đúng cả 20/20 số hạng'
+    : `Đúng ${q10Ok}/20 (Sai/trống: ${q10Wrong.join(', ')})`;
+
+  const text = [
+    `[BÀI NỘP CASIO 12 - MÃ ĐỀ 101] - Lượt ${getAttemptsUsed()}/${MAX_ATTEMPTS}`,
+    `Học sinh: ${name} - Lớp/SBD: ${cls}`,
+    `Điểm: ${String(total).replace('.', ',')}/20 (Câu 1–9: ${String(+(total - q10Pts).toFixed(1)).replace('.', ',')}đ | Câu 10: ${String(q10Pts).replace('.', ',')}đ)`,
+    `--- NHẬT KÝ LÀM BÀI ---`,
+    `Thời gian thực tế: ${formatDuration(usedSec)}`,
+    `Chuyển tab/thoát màn hình: ${tabCount} lần`,
+    `Tạm dừng đồng hồ: ${pauseCount} lần`,
+    `Xem lời giải trước khi nộp: ${solText}`,
+    `--- CHI TIẾT ĐÁP ÁN ---`,
+    `Câu 1–9: ${ansParts.join(' | ')}`,
+    `Câu 10: ${q10Summary}`
+  ].join('\n');
+
+  navigator.clipboard.writeText(text).then(() => {
+    document.getElementById('copyMsg').textContent = 'Đã sao chép kết quả & nhật ký! Dán vào Zalo nhé.';
+    setTimeout(() => document.getElementById('copyMsg').textContent = '', 3500);
+  });
+}
+
+// Theo dõi chuyển tab / thoát màn hình làm bài
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && !state.submitted) {
+    state.tabSwitches = (state.tabSwitches || 0) + 1;
+    saveState();
+  }
+});
+
+function resetExam() {
+  const used = getAttemptsUsed();
+  if (used >= MAX_ATTEMPTS) {
+    alert('Bạn đã sử dụng hết 3/3 lượt làm bài cho đề này!');
+    return;
+  }
+  const remain = MAX_ATTEMPTS - used;
+  if (!confirm(`Bạn còn ${remain} lượt làm bài. Bạn có chắc muốn bắt đầu lượt mới?`)) return;
+  state = {
+    mode: 'exam', answers: {}, submitted: false, timeLeft: EXAM_SECONDS, paused: false,
+    startedAt: Date.now(), submittedAt: null, tabSwitches: 0, pauseCount: 0, solViews: {}
+  };
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('resultBanner').classList.remove('show');
+  document.getElementById('pauseBtn').textContent = 'Tạm dừng';
+  renderQuestions();
+  updateTimerUI();
+  updateAttemptUI();
+}
+
+function updateTimerUI() {
+  const m = String(Math.floor(state.timeLeft / 60)).padStart(2, '0');
+  const s = String(state.timeLeft % 60).padStart(2, '0');
+  document.getElementById('timer').textContent = `${m}:${s}`;
+}
+
+function togglePause() {
+  state.paused = !state.paused;
+  if (state.paused && !state.submitted) {
+    state.pauseCount = (state.pauseCount || 0) + 1;
+  }
+  document.getElementById('pauseBtn').textContent = state.paused ? 'Tiếp tục' : 'Tạm dừng';
+  saveState();
+}
+
+loadState();
+renderQuestions();
+updateTimerUI();
+updateAttemptUI();
+timerInterval = setInterval(() => {
+  if (!state.paused && !state.submitted && state.timeLeft > 0) {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft % 10 === 0) saveState();
+    if (state.timeLeft === 0) submitExam();
+  }
+}, 1000);
+</script>
+</body>
+</html>
